@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes - Los Toreros</title>
+    <link rel="icon" href="./static/shop-window.svg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../css/estilos.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="dashboard.html">
+                <i class="bi bi-shop me-2"></i>Los Toreros
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav" style="background-color: rgb(158, 141, 141);" >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="bi bi-grid-1x2 me-1"></i>Resumen
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link activo" href="clientes.html">
+                            <i class="bi bi-people me-1"></i>Clientes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cuentas.html">
+                            <i class="bi bi-credit-card me-1"></i>Cuentas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="movimientos.html">
+                            <i class="bi bi-arrow-left-right me-1"></i>Movimientos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="usuarios.html">
+                            <i class="bi bi-person-gear me-1"></i>Usuarios
+                        </a>
+                    </li>
+                </ul>
+                <span class="navbar-text text-white" style="font-size: 13px;">
+                    <i class="bi bi-person-circle me-1"></i>admin@lostoreros.cl
+                    &nbsp;|&nbsp;
+                    <a href="login.html" class="text-white text-decoration-none">
+                        <i class="bi bi-box-arrow-right"></i> Salir
+                    </a>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO -->
+    <div class="contenido-principal container-fluid">
+
+        <h1 class="titulo-pagina">Clientes</h1>
+        <p class="subtitulo-pagina">Listado de todos los clientes registrados en el sistema.</p>
+
+        <!-- barra de busqueda y boton nuevo -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <input type="text" class="form-control form-control-sm" placeholder="Buscar por nombre o RUT"   style="max-width: 260px;">
+            <!-- este boton abre el modal de nuevo cliente -->
+            <button class="btn btn-rojo" data-bs-toggle="modal" data-bs-target="#modalNuevoCliente">
+                <i class="bi bi-plus-lg me-1"></i>Nuevo cliente
+            </button>
+        </div>
+
+        <!-- tabla de clientes -->
+        <div class="caja">
+            <table class="table tabla-custom">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>RUT</th>
+                        <th>Teléfono</th>
+                        <th>Día de pago</th>
+                        <th>Estado</th>
+                        <th>Cuenta</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>
+                            <span class="avatar-sm me-2">CG</span>
+                            Carlos González
+                        </td>
+                        <td>12.345.678-9</td>
+                        <td>+56 9 8123 4567</td>
+                        <td>15 de cada mes</td>
+                        <td><span class="badge-activo">Activo</span></td>
+                        <td>
+                            <a href="cuentas.html" class="btn btn-sm btn-outline-secondary py-0" style="font-size: 12px;">
+                                Ver cuenta
+                            </a>
+                        </td>
+                        <td>
+                            <button
+                                class="btn btn-sm btn-link text-muted p-0 me-2"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalVerCliente"
+                                onclick="verCliente('Carlos González','12.345.678-9','cgonzalez@gmail.com','Av. Independencia 45, Rengo','+56 9 8123 4567','15 de cada mes','$150.000','$62.400')"
+                            >
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            <button class="btn btn-sm btn-link text-danger p-0">
+                                <i class="bi bi-trash3"></i>
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <span class="avatar-sm me-2">MV</span>
+                            María Valdés
+                        </td>
+                        <td>11.222.333-4</td>
+                        <td>+56 9 7654 3210</td>
+                        <td>1 de cada mes</td>
+                        <td><span class="badge-activo">Activo</span></td>
+                        <td>
+                            <a href="cuentas.html" class="btn btn-sm btn-outline-secondary py-0" style="font-size: 12px;">
+                                Ver cuenta
+                            </a>
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-link text-muted p-0 me-2" data-bs-toggle="modal" data-bs-target="#modalVerCliente"
+                                onclick="verCliente('María Valdés','11.222.333-4','mvaldes@mail.com','Los Pinos 12, Rengo','+56 9 7654 3210','1 de cada mes','$200.000','$45.800')"> <i class="bi bi-eye"></i>
+                            </button> 
+                            <button class="btn btn-sm btn-link text-danger p-0">
+                                <i class="bi bi-trash3"></i>
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <span class="avatar-sm me-2">PA</span>
+                            Pedro Arriagada
+                        </td>
+                        <td>9.876.543-2</td>
+                        <td>+56 9 9988 7766</td>
+                        <td>5 de cada mes</td>
+                        <td><span class="badge-activo">Activo</span></td>
+                        <td>
+                            <a href="cuentas.html" class="btn btn-sm btn-outline-secondary py-0" style="font-size: 12px;">
+                                Ver cuenta
+                            </a>
+                        </td>
+                        <td>
+                            <button
+                                class="btn btn-sm btn-link text-muted p-0 me-2"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalVerCliente"
+                                onclick="verCliente('Pedro Arriagada','9.876.543-2','parrr@mail.com','Villa Los Aromos 89, Rengo','+56 9 9988 7766','5 de cada mes','$100.000','$88.300')"
+                            >
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            <button class="btn btn-sm btn-link text-danger p-0">
+                                <i class="bi bi-trash3"></i>
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <span class="avatar-sm me-2">LR</span>
+                            Luisa Reyes
+                        </td>
+                        <td>15.432.100-K</td>
+                        <td>+56 9 6655 4433</td>
+                        <td>20 de cada mes</td>
+                        <td><span class="badge-inactivo">Inactivo</span></td>
+                        <td>
+                            <span class="text-muted" style="font-size: 12px;">Sin cuenta</span>
+                        </td>
+                        <td>
+                            <button
+                                class="btn btn-sm btn-link text-muted p-0 me-2"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalVerCliente"
+                                onclick="verCliente('Luisa Reyes','15.432.100-K','lreyes@mail.com','Calle Nueva 3, Rengo','+56 9 6655 4433','20 de cada mes','$80.000','$0')"
+                            >
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            <button class="btn btn-sm btn-link text-danger p-0">
+                                <i class="bi bi-trash3"></i>
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <span class="avatar-sm me-2">JM</span>
+                            José Morales
+                        </td>
+                        <td>14.111.222-3</td>
+                        <td>+56 9 5544 3322</td>
+                        <td>10 de cada mes</td>
+                        <td><span class="badge-activo">Activo</span></td>
+                        <td>
+                            <a href="cuentas.html" class="btn btn-sm btn-outline-secondary py-0" style="font-size: 12px;">
+                                Ver cuenta
+                            </a>
+                        </td>
+                        <td>
+                            <button
+                                class="btn btn-sm btn-link text-muted p-0 me-2"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalVerCliente"
+                                onclick="verCliente('José Morales','14.111.222-3','jmorales@mail.com','Pasaje El Sol 7, Rengo','+56 9 5544 3322','10 de cada mes','$120.000','$88.000')"
+                            >
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            <button class="btn btn-sm btn-link text-danger p-0">
+                                <i class="bi bi-trash3"></i>
+                            </button>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+
+    <!-- MODAL: ver detalle cliente -->
+    <div class="modal fade" id="modalVerCliente" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 14px;">
+                <div class="modal-header">
+                    <h6 class="modal-title fw-bold" id="modal-nombre">–</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <p class="text-muted mb-1" style="font-size: 11px; font-weight: 700; text-transform: uppercase;">RUT</p>
+                            <p id="modal-rut" style="font-size: 14px;">–</p>
+                        </div>
+                        <div class="col-6">
+                            <p class="text-muted mb-1" style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Teléfono</p>
+                            <p id="modal-tel" style="font-size: 14px;">–</p>
+                        </div>
+                        <div class="col-12">
+                            <p class="text-muted mb-1" style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Correo</p>
+                            <p id="modal-email" style="font-size: 14px;">–</p>
+                        </div>
+                        <div class="col-12">
+                            <p class="text-muted mb-1" style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Dirección</p>
+                            <p id="modal-dir" style="font-size: 14px;">–</p>
+                        </div>
+                        <div class="col-6">
+                            <p class="text-muted mb-1" style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Día de pago</p>
+                            <p id="modal-dia" style="font-size: 14px;">–</p>
+                        </div>
+                        <div class="col-6">
+                            <p class="text-muted mb-1" style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Línea de crédito</p>
+                            <p id="modal-linea" style="font-size: 14px;">–</p>
+                        </div>
+                        <div class="col-6">
+                            <p class="text-muted mb-1" style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Saldo adeudado</p>
+                            <p id="modal-saldo" style="font-size: 14px; font-weight: 700; color: #c0392b;">–</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-sm btn-outline-secondary">Editar</button>
+                    <button class="btn btn-sm btn-outline-danger">Desactivar</button>
+                    <button class="btn btn-sm btn-rojo" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Nuevo cliente -->
+    <div class="modal fade" id="modalNuevoCliente" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 14px;">
+                <div class="modal-header">
+                    <h6 class="modal-title fw-bold">Nuevo cliente</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label" style="font-size: 13px; font-weight: 600;">Nombre completo</label>
+                            <input type="text" class="form-control form-control-sm" placeholder="Ej: Juan Pérez Soto">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label" style="font-size: 13px; font-weight: 600;">RUT</label>
+                            <input type="text" class="form-control form-control-sm" placeholder="12.345.678-9">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label" style="font-size: 13px; font-weight: 600;">Teléfono</label>
+                            <input type="text" class="form-control form-control-sm" placeholder="+56 9 ...">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" style="font-size: 13px; font-weight: 600;">Correo electrónico</label>
+                            <input type="email" class="form-control form-control-sm" placeholder="correo@mail.com">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" style="font-size: 13px; font-weight: 600;">Dirección</label>
+                            <input type="text" class="form-control form-control-sm" placeholder="Calle y número, ciudad">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label" style="font-size: 13px; font-weight: 600;">Día de pago</label>
+                            <input type="number" class="form-control form-control-sm" placeholder="Ej: 15" min="1" max="31">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label" style="font-size: 13px; font-weight: 600;">Línea de crédito ($)</label>
+                            <input type="number" class="form-control form-control-sm" placeholder="Ej: 100000">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button class="btn btn-sm btn-rojo">Guardar cliente</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <footer>
+        Sistema de crédito: Minimarket Los Toreros | UNAB
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+
+    </script>
+    <script>
+        
+        function verCliente(nombre, rut, mail, direccion, comuna, telefono, fecha_pago, credito, monto_usado){
+            alert("Pendiente. Acá tenemos que recuperar los usuarios de la tabla :)");
+
+        }
+    </script>
+
+
+
+</body>
+</html>
