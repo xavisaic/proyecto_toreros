@@ -1,0 +1,11 @@
+body { font-family: 'Inter', 'Segoe UI', sans-serif; }
+.login-fondo { background: linear-gradient(135deg, #1f2937, #334155); }
+.login-card { width: min(420px, 95vw); border-radius: 1rem; }
+.card, .table-responsive, .modal-content { border-radius: 0.8rem; }
+.navbar .nav-link.active { color: #fbbf24 !important; }
+.fondo-modal { background: rgba(15, 23, 42, 0.45); }
+.table td, .table th { white-space: nowrap; }
+@media (max-width: 768px) {
+  h1.h3 { font-size: 1.25rem; }
+  .table td, .table th { font-size: 0.9rem; }
+}
